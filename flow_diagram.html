@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effort Estimator - Flow Diagram</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FuelUX CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/fuelux@3.17.1/dist/css/fuelux.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS for flow diagram -->
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .flow-step {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .flow-step.input {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .flow-step.processing {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .flow-step.ai {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .flow-step.output {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+        
+        .flow-step h3 {
+            margin: 0 0 15px 0;
+            font-weight: 600;
+            font-size: 24px;
+        }
+        
+        .flow-step p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .flow-arrow {
+            font-size: 40px;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .tech-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tech-category {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tech-category h4 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .tech-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .tech-list li {
+            padding: 5px 0;
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+        
+        .tech-list li:before {
+            content: "▶ ";
+            color: #4facfe;
+            font-weight: bold;
+        }
+        
+        .fuelux-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .flow-step {
+                margin: 0 10px;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="fuelux-badge">Built with FuelUX</div>
+        
+        <div class="header">
+            <h1>📈 Effort Estimator Flow Diagram</h1>
+            <p>AI-Powered Story Estimation System Architecture</p>
+        </div>
+        
+        <div class="flow-container">
+            <!-- Step 1: User Input -->
+            <div class="flow-step input">
+                <h3>🎯 1. User Story Input</h3>
+                <p><strong>Streamlit Interface:</strong> User enters story description through web UI with text area and validation</p>
+            </div>
+            
+            <div class="flow-arrow">⬇️</div>
+            
+            <!-- Step 2: Vector Search -->
+            <div class="flow-step processing">
+                <h3>🔍 2. Similarity Search</h3>
+                <p><strong>ChromaDB + HuggingFace:</strong> Convert input to embeddings and find similar historical stories using vector similarity</p>
+            </div>
+            
+            <div class="flow-arrow">⬇️</div>
+            
+            <!-- Step 3: AI Processing -->
+            <div class="flow-step ai">
+                <h3>🤖 3. AI Estimation</h3>
+                <p><strong>Groq LLM (Llama3):</strong> Analyze similar stories and generate raw effort estimate using LangChain prompt template</p>
+            </div>
+            
+            <div class="flow-arrow">⬇️</div>
+            
+            <!-- Step 4: Fibonacci Conversion -->
+            <div class="flow-step processing">
+                <h3>📊 4. Fibonacci Mapping</h3>
+                <p><strong>Custom Logic:</strong> Convert raw estimate to Fibonacci sequence (1,2,3,5,8 days) or split large stories intelligently</p>
+            </div>
+            
+            <div class="flow-arrow">⬇️</div>
+            
+            <!-- Step 5: Output Display -->
+            <div class="flow-step output">
+                <h3>📋 5. Results Display</h3>
+                <p><strong>Streamlit UI:</strong> Show final estimate, explanation, and similar stories with similarity scores and effort details</p>
+            </div>
+        </div>
+        
+        <!-- Technology Stack Section -->
+        <div class="tech-section">
+            <h2 style="text-align: center; margin-bottom: 30px;">🛠️ Technology Stack</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h4>🎨 Frontend & UI</h4>
+                    <ul class="tech-list">
+                        <li>Streamlit (Web Interface)</li>
+                        <li>HTML/CSS (Custom Styling)</li>
+                        <li>FuelUX (Flow Diagram)</li>
+                        <li>Bootstrap (Responsive Design)</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>🤖 AI & Machine Learning</h4>
+                    <ul class="tech-list">
+                        <li>LangChain (LLM Framework)</li>
+                        <li>Groq API (Llama3-8B Model)</li>
+                        <li>HuggingFace Transformers</li>
+                        <li>Sentence Transformers (Embeddings)</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>💾 Data & Storage</h4>
+                    <ul class="tech-list">
+                        <li>ChromaDB (Vector Database)</li>
+                        <li>JSON (Training Data)</li>
+                        <li>SQLite (Chroma Backend)</li>
+                        <li>Python Pickle (Serialization)</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>⚙️ Backend & Processing</h4>
+                    <ul class="tech-list">
+                        <li>Python 3.x (Core Language)</li>
+                        <li>Python-dotenv (Environment)</li>
+                        <li>Custom Fibonacci Logic</li>
+                        <li>Retry Mechanisms</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>🔧 Development Tools</h4>
+                    <ul class="tech-list">
+                        <li>VS Code (IDE)</li>
+                        <li>Git (Version Control)</li>
+                        <li>pip (Package Management)</li>
+                        <li>Virtual Environment</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-category">
+                    <h4>📊 Key Features</h4>
+                    <ul class="tech-list">
+                        <li>Fibonacci Estimation Scale</li>
+                        <li>Vector Similarity Search</li>
+                        <li>Intelligent Story Splitting</li>
+                        <li>Fallback Mechanisms</li>
+                        <li>Real-time Processing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Flow Details -->
+        <div class="tech-section" style="margin-top: 30px;">
+            <h2 style="text-align: center; margin-bottom: 30px;">📈 Data Flow Details</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>🔄 Input Processing</h4>
+                    <ul class="tech-list">
+                        <li>User story text validation</li>
+                        <li>Text preprocessing and cleaning</li>
+                        <li>Embedding generation (384-dim vectors)</li>
+                        <li>Similarity search (cosine distance)</li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-6">
+                    <h4>🎯 Output Generation</h4>
+                    <ul class="tech-list">
+                        <li>Raw estimate from LLM (1-10 days)</li>
+                        <li>Fibonacci conversion logic</li>
+                        <li>Story splitting for large estimates</li>
+                        <li>Explanation and reasoning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+    
+    <!-- FuelUX JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fuelux@3.17.1/dist/js/fuelux.min.js"></script>
+    
+    <script>
+        // Initialize FuelUX components
+        $(document).ready(function() {
+            // Add some interactive effects
+            $('.flow-step').on('click', function() {
+                $(this).addClass('pulse');
+                setTimeout(() => {
+                    $(this).removeClass('pulse');
+                }, 600);
+            });
+            
+            // Add pulse animation
+            $('<style>')
+                .prop('type', 'text/css')
+                .html(`
+                    .pulse {
+                        animation: pulse 0.6s ease-in-out;
+                    }
+                    
+                    @keyframes pulse {
+                        0% { transform: scale(1); }
+                        50% { transform: scale(1.05); }
+                        100% { transform: scale(1); }
+                    }
+                `)
+                .appendTo('head');
+        });
+    </script>
+</body>
+</html>

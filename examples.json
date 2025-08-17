@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Implement user login",
+    "description": "Create login form, input validation, and backend authentication.",
+    "effort_days": 5
+  },
+  {
+    "title": "Add forgot password feature",
+    "description": "Enable users to reset password via email with token verification.",
+    "effort_days": 3
+  },
+  {
+    "title": "Setup SSO with Azure AD",
+    "description": "Integrate Single Sign-On using Azure Active Directory.",
+    "effort_days": 8
+  },
+  {
+    "title": "Create user registration",
+    "description": "Design registration form and connect with backend API to store new user data.",
+    "effort_days": 3
+  },
+  {
+    "title": "Implement two-factor authentication",
+    "description": "Add 2FA using OTP via email or SMS after login.",
+    "effort_days": 5
+  },
+  {
+    "title": "Build project dashboard UI",
+    "description": "Create a responsive dashboard with charts, summaries, and quick links.",
+    "effort_days": 8
+  },
+  {
+    "title": "Integrate payment gateway",
+    "description": "Connect to Stripe API for one-time payments and handle callbacks.",
+    "effort_days": 8
+  },
+  {
+    "title": "Export reports to PDF",
+    "description": "Add feature to export dashboard reports as downloadable PDFs.",
+    "effort_days": 5
+  },
+  {
+    "title": "Add dark mode toggle",
+    "description": "Implement dark/light theme switch with persistent state.",
+    "effort_days": 2
+  },
+  {
+    "title": "Optimize image loading",
+    "description": "Compress and lazy-load images to improve page load speed.",
+    "effort_days": 3
+  },
+  {
+    "title": "Create role-based access control",
+    "description": "Define roles like Admin, Editor, Viewer and restrict features accordingly.",
+    "effort_days": 5
+  },
+  {
+    "title": "Setup CI/CD pipeline",
+    "description": "Use GitHub Actions to automate testing and deployment on merge.",
+    "effort_days": 8
+  },
+  {
+    "title": "Enable push notifications",
+    "description": "Send real-time notifications to web and mobile users for new activity.",
+    "effort_days": 13
+  },
+  {
+    "title": "Create admin user management screen",
+    "description": "Allow admins to view, add, update, or deactivate users.",
+    "effort_days": 5
+  },
+  {
+    "title": "Add search with autocomplete",
+    "description": "Implement search bar with type-ahead suggestions using indexed data.",
+    "effort_days": 5
+  },
+  {
+    "title": "Simple bug fix",
+    "description": "Fix a minor UI alignment issue in the header.",
+    "effort_days": 1
+  },
+  {
+    "title": "Update documentation",
+    "description": "Update API documentation with new endpoints.",
+    "effort_days": 9
+  },
+  {
+    "title": "Add unit tests",
+    "description": "Write comprehensive unit tests for authentication module.",
+    "effort_days": 3
+  },
+  {
+    "title": "Build complete e-commerce checkout system",
+    "description": "Implement shopping cart, payment processing, order management, inventory tracking, and email confirmations.",
+    "effort_days": 13
+  },
+  {
+    "title": "Create comprehensive analytics dashboard",
+    "description": "Build data visualization charts, custom reports, user behavior tracking, and export functionality.",
+    "effort_days": 10
+  },
+  {
+    "title": "Implement real-time chat system",
+    "description": "Create chat interface, message history, file sharing, group chats, and push notifications.",
+    "effort_days": 12
+  },
+  {
+    "title": "Build microservices architecture",
+    "description": "Setup API gateway, service discovery, load balancing, monitoring, logging, and deployment automation.",
+    "effort_days": 16
+  },
+  {
+    "title": "Create content management system",
+    "description": "Implement rich text editor, media management, SEO optimization, multi-language support, and caching.",
+    "effort_days": 11
+  },
+  {
+    "title": "Develop mobile app with social features",
+    "description": "Build user profiles, news feed, photo/video sharing, comments, likes, messaging, and notifications.",
+    "effort_days": 15
+  }
+]
