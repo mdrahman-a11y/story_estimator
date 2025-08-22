@@ -1,8 +1,7 @@
 import os
 from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain.prompts import PromptTemplate
-from langchain_groq import ChatGroq
 import time
 import re
 
@@ -111,7 +110,12 @@ def _handle_large_estimates(raw_days):
     return parts_str, f"Raw estimate: {raw_days} → Split: {parts_str} (Break into {num_stories} logical stories/epics)"
 
 def get_similar_examples(query, top_k=3):
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    # Configure FuelIX embeddings
+    embeddings = OpenAIEmbeddings(
+        api_key=os.getenv("FUELIX_API_KEY"),
+        base_url=os.getenv("FUELIX_BASE_URL"),
+        model=os.getenv("FUELIX_EMBEDDING_MODEL", "text-embedding-ada-002")
+    )
     db = Chroma(persist_directory="chroma_db", embedding_function=embeddings)
     return db.similarity_search_with_score(query, k=top_k)
 
@@ -123,7 +127,7 @@ def estimate_effort(new_story_input):
         top_matches += f"Story: {doc.page_content}\nEffort: {doc.metadata['effort_days']} days\n\n"
 
     prompt = PromptTemplate.from_template("""
-You are an expert project estimator. Based on the following similar user stories and their estimated effort in working days, estimate the effort (1 to 10 working days) for the new story.
+You are an expert project estimator. Based on the following similar user stories and their estimated effort in working days, estimate the effort for the new story.
 
 Similar examples:
 {examples}
@@ -131,11 +135,16 @@ Similar examples:
 New Story:
 {new_story}
 
-Respond with only the number of working days (1 to 10).
+Respond with only the number of working days (can be any positive number).
 """)
 
-    # here temperature=0.2 for more accurate answers or its the configuration of llm
-    llm = ChatGroq(temperature=0.2, model_name="llama3-8b-8192")
+    # Configure FuelIX LLM for more accurate answers
+    llm = ChatOpenAI(
+        api_key=os.getenv("FUELIX_API_KEY"),
+        base_url=os.getenv("FUELIX_BASE_URL"),
+        model_name=os.getenv("FUELIX_LLM_MODEL", "gpt-4o-mini"),
+        temperature=0.2
+    )
 
     # Connecting the prompt template to the LLM
     # This means: when you give input to chain, it first fills 
@@ -147,25 +156,35 @@ Respond with only the number of working days (1 to 10).
     raw_estimate = None
     explanation = "" #Weather produced by LLM / default / fallback estimation just the message
 
+    print(f"🔍 DEBUG: Attempting to call LLM with {max_retries} retries...")
+    
     for attempt in range(max_retries):
         try:
+            print(f"🔄 DEBUG: LLM attempt {attempt + 1}/{max_retries}")
             result = chain.invoke({"examples": top_matches, "new_story": new_story_input})
             raw_estimate = result.content.strip()
+            print(f"✅ DEBUG: LLM succeeded! Raw estimate: {raw_estimate}")
+            explanation = " (using LLM estimation)"
             break
         # network issue/ LLM API is down etc
         except Exception as e:
+            print(f"❌ DEBUG: LLM attempt {attempt + 1} failed: {str(e)}")
             if attempt < max_retries - 1:
+                print(f"⏳ DEBUG: Waiting {2 ** attempt} seconds before retry...")
                 time.sleep(2 ** attempt)  # utna seconds ye rukenga means 
                 # 1st attempt - 1 sec , 2 sec ,4 sec then go to else for fallback
                 continue
             else:
                 # Fallback: Use simple average of similar stories
+                print("🔄 DEBUG: All LLM attempts failed, using fallback estimation...")
                 if similar_docs:
                     efforts = [doc.metadata['effort_days'] for doc, score in similar_docs]
                     raw_estimate = str(round(sum(efforts) / len(efforts)))
+                    print(f"📊 DEBUG: Fallback - averaging efforts {efforts} = {raw_estimate}")
                     explanation = " (using fallback estimation)"
                 else:
                     raw_estimate = "5"
+                    print("🔧 DEBUG: No similar docs, using default estimate of 5")
                     explanation = " (using default estimation)"
     
     # Apply Fibonacci estimation logic

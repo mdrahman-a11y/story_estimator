@@ -7,6 +7,10 @@ import json
 from vector_store import get_chroma_vectorstore
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 def view_all_data():
     """View all documents stored in ChromaDB"""
